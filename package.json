@@ -4,8 +4,15 @@
   "private": true,
   "description": "Flags negative talk and prompts three positive reframes.",
   "scripts": {
-    "sync": "npx cap sync android",
-    "open:android": "npx cap open android"
+    "start": "python3 -m http.server 4173 --directory www",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "android:run": "npm run android:sync && cap run android"
+  },
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
@@ -13,5 +20,10 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/no1aiengineerof2026-oss/negativity-monitor.git"
+  },
+  "license": "UNLICENSED"
 }
