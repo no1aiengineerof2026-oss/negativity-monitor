@@ -5,10 +5,12 @@
   "description": "Flags negative talk and prompts three positive reframes.",
   "scripts": {
     "start": "python3 -m http.server 4173 --directory www",
-    "android:add": "cap add android",
-    "android:sync": "cap sync android",
-    "android:open": "cap open android",
-    "android:run": "npm run android:sync && cap run android"
+    "build": "node -e \"console.log('Static web assets are ready in www/')\"",
+    "sync": "cap sync android",
+    "open:android": "cap open android",
+    "build:android": "npm run build && npm run sync",
+    "run:android": "npm run sync && cap run android",
+    "android:add": "cap add android"
   },
   "engines": {
     "node": ">=20",
