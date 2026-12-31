@@ -1,0 +1,19 @@
+{
+  "name": "Negativity Monitor",
+  "short_name": "Negativity Monitor",
+  "description": "Flags 'oh my God' and negative talk, buzzard alert, red stop sign, replace it with three positives. Only flagged moments and your three positives are saved.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9f4ef",
+  "theme_color": "#0e5f4a",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
