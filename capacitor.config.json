@@ -1,0 +1,9 @@
+{
+  "appId": "com.scarredstars.negativitymonitor",
+  "appName": "Negative to Positive Thoughts Buzzard REWIRE",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}

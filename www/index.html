@@ -1,1 +1,213 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0e5f4a">
+  <meta name="description" content="Notice negative self-talk, pause, and replace it with three positives.">
+  <meta name="application-name" content="Negativity Monitor">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <title>Negativity Monitor</title>
+  <style>
+    :root{color-scheme:light dark;--bg:#e9f4ef;--bg2:#dcefe5;--card:#fff;--card2:#f2f8f4;--ink:#12241d;--muted:#4c655a;--line:#c4ddd0;--green:#0e5f4a;--green2:#12805f;--mint:#cdeadd;--red:#d92323;--amber:#e8a100;--amber-bg:#fff3d6;--shadow:0 10px 30px #0a3c2d24}
+    @media(prefers-color-scheme:dark){:root{--bg:#0a1712;--bg2:#0e2018;--card:#12241c;--card2:#162b21;--ink:#eaf6ef;--muted:#a7c4b4;--line:#264737;--green:#1d9e78;--green2:#25b98c;--mint:#173d2e;--red:#e83a3a;--amber:#f2b82e;--amber-bg:#33270a;--shadow:0 10px 30px #0007}}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 85% -80px,var(--mint),transparent 60%),linear-gradient(var(--bg),var(--bg2));overflow-wrap:break-word}
+    button,input,textarea{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:14px;font-weight:700;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}[hidden]{display:none!important}
+    .wrap{width:min(920px,100%);margin:auto;padding:18px 16px 48px}.hero,.card,.stat{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px;text-align:center}.hero:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--green),var(--amber),var(--red))}
+    .orb{display:grid;width:104px;height:104px;margin:6px auto 10px;place-items:center;border:3px solid var(--line);border-radius:50%;background:var(--mint)}.orb svg{width:56px}.orb.listening{background:var(--green);color:#fff}.orb.flagged{background:var(--red)}
+    h1{font-size:clamp(1.55rem,5vw,2.3rem);margin:.15em 0 .25em}h2{font-size:1.25rem;margin:0 0 6px}p{line-height:1.55}.status{margin:0;color:var(--green);font-weight:700}.sub{max-width:34em;margin:.45em auto;color:var(--muted)}.heard{min-height:1.5em;color:var(--muted);font-style:italic}
+    .actions,.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}.btn{padding:12px 18px}.primary{background:var(--green);color:#fff}.stop{background:var(--red);color:#fff}.ghost{border:1px solid var(--line);background:var(--card2)}
+    .privacy,.card{margin-top:16px;border-radius:18px;padding:18px 20px}.privacy{border:1px solid var(--amber);background:var(--amber-bg)}.privacy strong{display:block}.privacy p,.card p{margin:.4em 0}.muted,.fine{color:var(--muted)}.fine{font-size:.9rem}
+    .steps,.toggles{display:grid;gap:9px;margin-top:14px}.step,.toggle,.log-item{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:13px}.step b{display:block}.step span:last-child{color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{padding:15px 6px;border-radius:18px;text-align:center}.num{font-size:1.8rem;font-weight:800}.lbl{color:var(--muted);font-size:.83rem}.stat.red .num{color:var(--red)}.stat.green .num{color:var(--green2)}
+    label.field{display:block;margin:14px 0 6px;font-weight:700}input[type=text],textarea{width:100%;min-height:48px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2)}textarea{min-height:72px;resize:vertical}.row{justify-content:stretch}.row button{flex:1}
+    .result{display:none;margin-top:12px;padding:13px;border-radius:14px}.result.clean{display:block;background:var(--mint)}.result.flag{display:block;background:#fde3e3;color:#7a0d0d}.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}.seg button{flex:1;background:transparent}.seg [aria-pressed=true]{background:var(--green);color:white}.toggle{display:flex;align-items:center;gap:9px}.toggle input{width:22px;height:22px;accent-color:var(--green)}
+    .chips,.starters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}.chip,.starter{padding:8px 12px;border-radius:999px;background:var(--mint)}.chip button{min-height:28px;margin-left:6px}.empty{padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}.log-item{margin-top:10px}.when{color:var(--muted);font-size:.85rem}.flagged-phrase{color:var(--red);font-weight:800}.log-item ol{line-height:1.5}
+    details summary{min-height:44px;cursor:pointer;font-size:1.1rem;font-weight:800}.overlay{position:fixed;z-index:50;inset:0;display:grid;overflow:auto;place-items:center;padding:16px;background:#140404b8;backdrop-filter:blur(3px)}.alert{width:min(560px,100%);margin:auto;padding:24px 20px;border-radius:24px;background:var(--card);text-align:center;box-shadow:0 24px 60px #0008}.stopsign{width:145px;height:145px}.pos-inputs{text-align:left}.pos-inputs label{display:block;margin:12px 0 5px;font-weight:700}.count{display:inline-grid;width:24px;height:24px;place-items:center;margin-right:6px;border-radius:50%;background:var(--green);color:#fff}.warn{min-height:1.4em;color:var(--red)}.alert .primary{width:100%}
+    @media(min-width:640px){.steps,.toggles{grid-template-columns:repeat(3,1fr)}}@media(min-width:720px){.wrap{padding:30px 24px 64px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero" aria-labelledby="appTitle">
+    <div class="orb" id="orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"></path></svg></div>
+    <h1 id="appTitle">Negativity Monitor</h1>
+    <p class="status" id="statusText" role="status" aria-live="polite">Not listening. Tap Start when you’re ready.</p>
+    <p class="sub">Say “oh my God” or something negative; the buzzard swoops in with a stop sign, then you replace it with <b>three positives</b>.</p>
+    <p class="heard" id="heardNow" aria-hidden="true"></p>
+    <div class="actions"><button class="btn primary" id="startBtn" type="button">🎙️ Start listening</button><button class="btn stop" id="stopBtn" type="button" hidden>Stop listening</button><button class="btn ghost" id="selfFlagBtn" type="button">✋ Flag myself</button><button class="btn ghost" id="testBtn" type="button">🦅 Test the buzzard</button></div>
+  </section>
+  <section class="privacy"><strong>🔒 Your privacy</strong><p>Only flagged moments and the three positives you enter are saved in this device’s local storage. Other speech is checked in memory and discarded. Your browser or phone’s speech-recognition service may process voice online; this page does not upload speech or logs.</p><a href="./privacy-policy.html">Read the privacy policy</a></section>
+  <section class="card"><h2>Why it needs your microphone</h2><p>The monitor listens only after you tap Start and while this page is open. Mobile browsers may pause it; the app attempts to restart recognition. It cannot monitor when the screen is locked or the app is closed.</p><div class="steps"><div class="step"><b>1. Tap Start listening</b><span>Your browser may ask for microphone permission.</span></div><div class="step"><b>2. Allow access</b><span>Recognition depends on your browser and device.</span></div><div class="step"><b>3. Keep this page open</b><span>Stop listening whenever you’re done.</span></div></div><p class="fine">Speech recognition may require internet and may send audio to the platform provider. If unavailable, use the typing box. Typing and the log work offline.</p></section>
+  <section class="stats" aria-label="Today at a glance"><div class="stat red"><div class="num" id="statFlags">0</div><div class="lbl">flags caught today</div></div><div class="stat green"><div class="num" id="statPositives">0</div><div class="lbl">positives said today</div></div><div class="stat"><div class="num" id="statClean">0m</div><div class="lbl">listening this session</div></div></section>
+  <section class="card"><h2>No mic? Type it instead</h2><p class="muted">Check what you just said. Clean words are never saved.</p><label class="field" for="typeInput">What did you say?</label><textarea id="typeInput" placeholder="e.g. oh my God, I can’t do anything right" autocomplete="off"></textarea><div class="row"><button class="btn primary" id="checkBtn" type="button">Check my words</button></div><div class="result" id="typeResult" role="status" aria-live="polite"></div></section>
+  <section class="card"><h2>Tune the monitor</h2><p class="muted">Choose phrase-matching sensitivity.</p><div class="seg" role="group" aria-label="Sensitivity"><button type="button" data-sens="gentle" aria-pressed="false">Gentle</button><button type="button" data-sens="standard" aria-pressed="true">Standard</button><button type="button" data-sens="strict" aria-pressed="false">Strict</button></div><p class="fine" id="sensNote">Standard flags “oh my God”, harsh self-talk, and common negative phrases.</p><div class="toggles"><label class="toggle"><input type="checkbox" id="soundToggle" checked> Buzzard sound</label><label class="toggle"><input type="checkbox" id="voiceToggle" checked> Voice says “Stop”</label><label class="toggle"><input type="checkbox" id="vibrateToggle" checked> Vibrate when supported</label></div><label class="field" for="customInput">Your own watch phrases</label><p class="fine">Custom phrases stay in memory and clear when this page closes.</p><input type="text" id="customInput" placeholder="e.g. I’m so done with this" autocomplete="off"><div class="row"><button class="btn ghost" id="addCustomBtn" type="button">Add watch phrase</button></div><div class="chips" id="customChips" aria-live="polite"></div></section>
+  <section class="card"><h2>Your log</h2><p class="muted">Flagged phrases, times, and entered positives are saved on this device only.</p><div id="logList"></div><div class="row"><button class="btn ghost" id="exportBtn" type="button">Download log</button><button class="btn ghost" id="copyBtn" type="button">Copy log</button><button class="btn ghost" id="clearBtn" type="button">Clear log</button></div><p class="fine" id="logMsg" role="status" aria-live="polite"></p></section>
+  <section class="card"><h2>Take it offline</h2><p class="muted">The app has no account or backend. Download a copy; your local log is not included.</p><div class="row"><button class="btn primary" id="downloadAppBtn" type="button">Download this page</button></div><p class="fine">Offline caching requires HTTPS (or localhost) with the manifest and service worker alongside this page. Voice recognition may still need internet.</p></section>
+  <details class="card"><summary>Android and store-release notes</summary><ol><li>Add microphone permission to the generated Android manifest and request it at runtime.</li><li>Web Speech API behavior in Android WebView varies; test on real devices.</li><li>Describe any platform speech processing accurately in the store’s Data safety form.</li><li>Publish the privacy policy over HTTPS before using its URL in a store listing.</li></ol></details>
+</main>
+<div class="overlay" id="alertOverlay" hidden="" role="presentation"><section class="alert" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle">
+  <svg class="stopsign" viewBox="0 0 200 200" role="img" aria-label="Red stop sign"><polygon points="62,6 138,6 194,62 194,138 138,194 62,194 6,138 6,62" fill="#d92323" stroke="white" stroke-width="8"></polygon><text x="100" y="115" text-anchor="middle" fill="white" font-size="38" font-family="Arial,sans-serif" font-weight="bold">STOP</text></svg>
+  <h2 id="alertTitle">Pause and reframe</h2><p id="alertPhrase"></p><p id="alertInstructions">Replace this moment with three positives.</p>
+  <div class="pos-inputs"><label for="positive1"><span class="count">1</span>Something positive</label><input type="text" id="positive1" autocomplete="off"><label for="positive2"><span class="count">2</span>Another positive</label><input type="text" id="positive2" autocomplete="off"><label for="positive3"><span class="count">3</span>One more positive</label><input type="text" id="positive3" autocomplete="off"></div>
+  <div class="starters"><button class="starter" type="button" data-starter="I am learning">I am learning</button><button class="starter" type="button" data-starter="I can try again">I can try again</button><button class="starter" type="button" data-starter="I have handled hard things before">I have handled hard things before</button></div>
+  <p class="warn" id="posWarn" role="status" aria-live="polite"></p><button class="btn primary" id="savePositivesBtn" type="button" disabled>Save three positives</button><button class="btn ghost" id="skipBtn" type="button">Skip positives and save flagged moment</button><button class="btn ghost" id="closeAlertBtn" type="button">Close without saving</button>
+</section></div>
+<script>
+(() => {
+  "use strict";
+  const KEY = "negativityMonitorLogV1";
+  const sets = {
+    gentle: ["oh my god", "i hate", "i give up", "i am a failure", "i'm a failure"],
+    standard: ["oh my god","i hate","i can't do this","i can't do anything right","i am a failure","i'm a failure","i'm stupid","i am stupid","i'm useless","i am useless","i always mess up","this sucks","what's the point","what is the point","i give up","i'll never","i will never","i'm such an idiot","i am such an idiot"],
+    strict: ["oh my god","i hate","i can't do this","i can't do anything right","i am a failure","i'm a failure","i'm stupid","i am stupid","i'm useless","i am useless","i always mess up","this sucks","what's the point","what is the point","i give up","i'll never","i will never","i'm such an idiot","i am such an idiot","i'm terrible","i am terrible","i'm worthless","i am worthless","i hate myself","i suck","nothing ever works","this is awful","i'm an idiot","i am an idiot"]
+  };
+  const notes = {gentle:"Gentle flags “oh my God”, “I hate”, giving up, and explicit failure self-talk.",standard:"Standard flags “oh my God”, harsh self-talk, and common negative phrases.",strict:"Strict also flags more critical self-talk and phrases such as “this is awful”."};
+  const state = {logs:[], sensitivity:"standard", custom:[], wantsListen:false, recognition:null, restart:null, timer:null, seconds:0, pending:null, wakeLock:null};
+  const $ = (id) => document.getElementById(id);
+  const positives = [$("positive1"),$("positive2"),$("positive3")];
+  function message(text){$("logMsg").textContent=text;}
+  function status(text){$("statusText").textContent=text;}
+  function node(tag, cls, text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+  function render(){
+    const list=$("logList");list.replaceChildren();
+    if(!state.logs.length)list.append(node("p","empty","No flagged moments yet. Your log stays on this device."));
+    for(const entry of state.logs){
+      const card=node("article","log-item"), date=new Date(entry.timestamp);
+      card.append(node("div","when",Number.isNaN(date.getTime())?entry.timestamp:date.toLocaleString()),node("div","flagged-phrase",entry.phrase));
+      if(entry.positives.length){const ol=document.createElement("ol");entry.positives.forEach((p)=>ol.append(node("li","",p)));card.append(ol);}
+      else card.append(node("p","fine","Positives skipped."));
+      list.append(card);
+    }
+    const today=new Date().toDateString(), todays=state.logs.filter(x=>new Date(x.timestamp).toDateString()===today);
+    $("statFlags").textContent=String(todays.length);
+    $("statPositives").textContent=String(todays.reduce((n,x)=>n+x.positives.length,0));
+    $("statClean").textContent=`${Math.floor(state.seconds/60)}m`;
+  }
+  try {
+    const raw=localStorage.getItem(KEY);
+    if(raw){const parsed=JSON.parse(raw);if(!Array.isArray(parsed))throw new Error("Saved log format is invalid.");state.logs=parsed.filter(x=>x&&typeof x.phrase==="string"&&typeof x.timestamp==="string"&&Array.isArray(x.positives));}
+  } catch(error){message(`Could not read the saved log: ${error.message}`);}
+  render();
+  function save(phrase, values){
+    const entry={phrase,timestamp:new Date().toISOString(),positives:values};
+    try{localStorage.setItem(KEY,JSON.stringify([entry,...state.logs]));state.logs.unshift(entry);render();return true;}
+    catch(error){message(`Could not save the log on this device: ${error.message}`);return false;}
+  }
+  function escapeRegex(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+  function matches(text,phrase){const p=phrase.trim().split(/\s+/).map(escapeRegex).join("\\s+");return new RegExp(`(^|[^a-z0-9])${p}(?=$|[^a-z0-9])`,"i").test(text);}
+  function find(text){return [...sets[state.sensitivity],...state.custom].find(p=>matches(text,p))||null;}
+  function closeAlert(){ $("alertOverlay").hidden=true;document.body.style.overflow="";$("orb").classList.remove("flagged");state.pending=null;}
+  function alertSound(){
+    if($("soundToggle").checked&&"AudioContext"in window){
+      try{const ctx=new AudioContext(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sawtooth";osc.frequency.setValueAtTime(520,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(180,ctx.currentTime+.35);gain.gain.setValueAtTime(.12,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.4);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.4);osc.addEventListener("ended",()=>ctx.close());}
+      catch(error){message(`Could not play alert sound: ${error.message}`);}
+    }
+    if($("voiceToggle").checked&&"speechSynthesis"in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance("Stop. Reframe that thought."));}
+    if($("vibrateToggle").checked&&"vibrate"in navigator)navigator.vibrate([160,80,160]);
+  }
+  function openAlert(phrase,test=false){
+    state.pending={phrase,test};$("alertTitle").textContent=test?"Test alert":"Pause and reframe";
+    $("alertPhrase").textContent=test?"Preview only — this test will not be saved.":`You said: “${phrase}”`;
+    $("alertInstructions").textContent=test?"Enter three positives to preview the flow. Nothing from this test is saved.":"Replace this moment with three positives. They are saved only on this device.";
+    $("skipBtn").textContent=test?"Close test":"Skip positives and save flagged moment";
+    positives.forEach(x=>x.value="");$("posWarn").textContent="";$("savePositivesBtn").disabled=true;
+    $("alertOverlay").hidden=false;document.body.style.overflow="hidden";positives[0].focus();
+    if(!test)$("orb").classList.add("flagged");
+    alertSound();
+  }
+  function check(text){
+    if(state.pending)return;
+    const value=text.trim();if(!value)return;
+    if(find(value)){ $("typeResult").className="result flag";$("typeResult").textContent=`Flagged: “${value}”. Pause and replace it with three positives.`;openAlert(value);}
+    else{$("typeResult").className="result clean";$("typeResult").textContent="Nothing flagged. These words were checked in memory and were not saved.";}
+  }
+  function commit(){
+    if(!state.pending)return;const vals=positives.map(x=>x.value.trim());
+    if(vals.some(x=>!x)){$("posWarn").textContent="Enter all three positives to continue.";return;}
+    if(!state.pending.test&&!save(state.pending.phrase,vals))return;
+    const test=state.pending.test;closeAlert();message(test?"Test complete. Nothing was saved.":"Three positives saved on this device.");
+    status(test?"Test complete. Not listening.":state.wantsListen?"Listening for flagged phrases.":"Moment saved. Not listening.");
+  }
+  function skip(){
+    if(!state.pending)return;if(!state.pending.test&&!save(state.pending.phrase,[],true))return;
+    const test=state.pending.test;closeAlert();message(test?"Test complete. Nothing was saved.":"Flagged moment saved; positives were skipped.");
+  }
+  function updatePositives(){$("savePositivesBtn").disabled=positives.some(x=>!x.value.trim());$("posWarn").textContent="";}
+  function updateCustom(){
+    const box=$("customChips");box.replaceChildren();
+    state.custom.forEach(phrase=>{const chip=node("span","chip",phrase),b=node("button","","×");b.type="button";b.setAttribute("aria-label",`Remove ${phrase}`);b.addEventListener("click",()=>{state.custom=state.custom.filter(x=>x!==phrase);updateCustom();});chip.append(b);box.append(chip);});
+  }
+  function setSensitivity(value){state.sensitivity=value;document.querySelectorAll("[data-sens]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sens===value)));$("sensNote").textContent=notes[value];}
+  function uiListening(on){$("startBtn").hidden=on;$("stopBtn").hidden=!on;$("orb").classList.toggle("listening",on);if(!on)$("heardNow").textContent="";}
+  async function start(){
+    const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!Speech){status("Speech recognition is unavailable in this browser. Use the typing box instead.");return;}
+    if(state.wantsListen)return;state.wantsListen=true;uiListening(true);status("Requesting speech recognition…");
+    if("wakeLock"in navigator){try{state.wakeLock=await navigator.wakeLock.request("screen");}catch(error){message(`Screen wake lock unavailable: ${error.message}`);}}
+    const rec=new Speech();state.recognition=rec;rec.continuous=true;rec.interimResults=true;rec.lang="en-US";
+    rec.onstart=()=>{status("Listening for flagged phrases.");if(!state.timer)state.timer=setInterval(()=>{state.seconds++;render();},1000);};
+    rec.onresult=event=>{let interim="";for(let i=event.resultIndex;i<event.results.length;i++){const text=event.results[i][0].transcript.trim();if(event.results[i].isFinal)check(text);else interim+=`${text} `;}$("heardNow").textContent=interim.trim();};
+    rec.onerror=event=>{if(["not-allowed","service-not-allowed"].includes(event.error)){state.wantsListen=false;uiListening(false);status("Microphone permission denied. Check browser settings or type instead.");}else if(!["aborted","no-speech"].includes(event.error))status(`Speech recognition error: ${event.error}. Retrying while this page stays open.`);};
+    rec.onend=()=>{if(!state.wantsListen||state.recognition!==rec)return;status("Speech recognition paused; restarting…");clearTimeout(state.restart);state.restart=setTimeout(()=>{try{rec.start();}catch(error){if(error.name!=="InvalidStateError"){state.wantsListen=false;uiListening(false);status(`Could not restart speech recognition: ${error.message}`);}}},500);};
+    try{rec.start();}catch(error){state.wantsListen=false;uiListening(false);status(`Could not start speech recognition: ${error.message}`);}
+  }
+  function stop(){
+    state.wantsListen=false;clearTimeout(state.restart);clearInterval(state.timer);state.timer=null;
+    if(state.recognition){state.recognition.onend=null;try{state.recognition.stop();}catch(error){if(error.name!=="InvalidStateError")message(`Could not stop recognition: ${error.message}`);}state.recognition=null;}
+    if(state.wakeLock){state.wakeLock.release().catch(error=>message(`Could not release screen wake lock: ${error.message}`));state.wakeLock=null;}
+    uiListening(false);status("Not listening. Tap Start when you’re ready.");
+  }
+  function logText(){return state.logs.length?state.logs.map(x=>`${new Date(x.timestamp).toLocaleString()}\nFlagged: ${x.phrase}\n${x.positives.length?x.positives.map((p,i)=>`${i+1}. ${p}`).join("\n"):"Positives skipped."}`).join("\n\n"):"No flagged moments have been saved.";}
+  function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);}
+  $("startBtn").addEventListener("click",start);$("stopBtn").addEventListener("click",stop);
+  $("selfFlagBtn").addEventListener("click",()=>{const v=prompt("What would you like to flag?","Self-flagged moment");if(v&&v.trim())openAlert(v.trim());});
+  $("testBtn").addEventListener("click",()=>openAlert("Buzzard test",true));
+  $("checkBtn").addEventListener("click",()=>{const input=$("typeInput"),text=input.value;input.value="";check(text);});
+  $("typeInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("checkBtn").click();});
+  document.querySelectorAll("[data-sens]").forEach(b=>b.addEventListener("click",()=>setSensitivity(b.dataset.sens)));
+  function addCustom(){const input=$("customInput"),value=input.value.trim();if(!value){message("Enter a watch phrase first.");input.focus();return;}if(state.custom.some(x=>x.toLowerCase()===value.toLowerCase())){message("That watch phrase is already listed.");return;}state.custom.push(value);input.value="";message("Watch phrase added for this page session only.");updateCustom();}
+  $("addCustomBtn").addEventListener("click",addCustom);$("customInput").addEventListener("keydown",e=>{if(e.key==="Enter")addCustom();});
+  positives.forEach(x=>x.addEventListener("input",updatePositives));
+  document.querySelectorAll("[data-starter]").forEach(b=>b.addEventListener("click",()=>{const input=positives.find(x=>!x.value.trim())||positives[0];input.value=b.dataset.starter;updatePositives();input.focus();}));
+  $("savePositivesBtn").addEventListener("click",commit);$("skipBtn").addEventListener("click",skip);$("closeAlertBtn").addEventListener("click",closeAlert);
+  $("alertOverlay").addEventListener("keydown",e=>{if(e.key==="Escape")closeAlert();});
+  $("clearBtn").addEventListener("click",()=>{if(!state.logs.length){message("The log is already empty.");return;}if(!confirm("Clear all flagged moments and positives from this device?"))return;try{localStorage.removeItem(KEY);state.logs=[];render();message("The on-device log was cleared.");}catch(error){message(`Could not clear the saved log: ${error.message}`);}});
+  $("exportBtn").addEventListener("click",()=>{download("negativity-monitor-log.txt",logText(),"text/plain;charset=utf-8");message("Log download started.");});
+  $("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(logText());message("Log copied to the clipboard.");}catch(error){message(`Could not copy the log: ${error.message}`);}});
+  $("downloadAppBtn").addEventListener("click",()=>{
+    const copy=document.documentElement.cloneNode(true);
+    copy.querySelector("#logList").replaceChildren(node("p","empty","No flagged moments yet. Your log stays on this device."));
+    copy.querySelector("#statFlags").textContent="0";
+    copy.querySelector("#statPositives").textContent="0";
+    copy.querySelector("#statClean").textContent="0m";
+    copy.querySelector("#typeInput").value="";
+    copy.querySelector("#typeInput").textContent="";
+    copy.querySelector("#typeInput").removeAttribute("value");
+    copy.querySelector("#typeResult").className="result";
+    copy.querySelector("#typeResult").textContent="";
+    copy.querySelector("#customInput").value="";
+    copy.querySelector("#customChips").replaceChildren();
+    copy.querySelector("#logMsg").textContent="";
+    copy.querySelector("#heardNow").textContent="";
+    copy.querySelector("#statusText").textContent="Not listening. Tap Start when you’re ready.";
+    copy.querySelector("#orb").className="orb";
+    copy.querySelector("#startBtn").hidden=false;
+    copy.querySelector("#stopBtn").hidden=true;
+    copy.querySelector("#alertOverlay").hidden=true;
+    copy.querySelector("#alertPhrase").textContent="";
+    copy.querySelector("#posWarn").textContent="";
+    copy.querySelector("#sensNote").textContent=notes.standard;
+    copy.querySelectorAll(".pos-inputs input").forEach(input=>{input.value="";input.removeAttribute("value");});
+    copy.querySelector("#savePositivesBtn").disabled=true;
+    copy.querySelectorAll("[data-sens]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.sens==="standard")));
+    download("negativity-monitor.html",`<!doctype html>\n${copy.outerHTML}`,"text/html;charset=utf-8");
+    message("Page download started. Your local log was not included.");
+  });
+  if("serviceWorker"in navigator&&["https:","http:"].includes(location.protocol)&&location.hostname!=="")navigator.serviceWorker.register("./sw.js").catch(error=>{console.error("Service worker registration failed:",error);message(`Offline caching could not be enabled: ${error.message}`);});
+})();
+</script>
+</body>
+</html>
